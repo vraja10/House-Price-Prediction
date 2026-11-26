@@ -53,45 +53,55 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
-.stApp { background-color: #F4F7FB; }
+.stApp { background-color: #F3F7FA; color: #20364A; }
 .block-container { padding-top: 2rem; padding-bottom: 3rem; max-width: 1250px; }
-[data-testid="stSidebar"] { background-color: #101D35; }
+[data-testid="stSidebar"] { background: linear-gradient(180deg, #10243A, #173B53); }
 [data-testid="stSidebar"] * { color: #FFFFFF !important; }
-.brand { font-size: 25px; font-weight: 800; color: #FFFFFF; padding: 12px 0 5px 0; }
-.brand span { color: #38BDF8; }
-.sidebar-caption { color: #AAB8CC !important; font-size: 12px; line-height: 1.7; }
+.brand { font-size: 25px; font-weight: 800; color: #FFFFFF; padding: 12px 0 5px 0; letter-spacing: -.5px; }
+.brand span { color: #54D6C7; }
+.sidebar-caption { color: #B8C9D8 !important; font-size: 12px; line-height: 1.7; }
 .main-header {
-    background: linear-gradient(120deg, #142541, #234C79);
-    padding: 30px; border-radius: 18px; color: white; margin-bottom: 25px;
+    background: linear-gradient(120deg, #122B46 0%, #176078 100%);
+    padding: 34px 36px; border-radius: 20px; color: #FFFFFF; margin-bottom: 28px;
+    box-shadow: 0 14px 32px rgba(18, 43, 70, .16);
+    position: relative; overflow: hidden;
 }
-.main-header h1 { color: white; font-size: 30px; font-weight: 800; margin-bottom: 8px; }
-.main-header p { color: #D5E5F6; font-size: 14px; margin-bottom: 0; }
-.section-heading { color: #193451; font-size: 18px; font-weight: 700; margin: 12px 0 16px 0; }
+.main-header:after {
+    content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+    background: rgba(84, 214, 199, .12); right: -55px; top: -105px;
+}
+.header-kicker { color: #8CE7DB; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; margin-bottom: 9px; }
+.main-header h1 { color: #FFFFFF; font-size: 32px; font-weight: 800; letter-spacing: -.8px; margin-bottom: 8px; }
+.main-header p { color: #D4E6EE; font-size: 14px; margin-bottom: 0; }
+.section-heading { color: #173B53; font-size: 19px; font-weight: 700; margin: 12px 0 16px 0; }
 .info-card, .result-card {
-    background: white; border: 1px solid #E3EAF2; border-radius: 14px;
-    padding: 18px; margin-bottom: 15px;
+    background: #FFFFFF; border: 1px solid #DCE7EC; border-radius: 16px;
+    padding: 20px; margin-bottom: 15px; box-shadow: 0 5px 16px rgba(24, 57, 78, .04);
 }
-.info-label { color: #64748B; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px; }
-.info-value { color: #173452; font-size: 23px; font-weight: 800; margin-top: 5px; }
+.info-label { color: #6A8190; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; }
+.info-value { color: #173B53; font-size: 23px; font-weight: 800; margin-top: 6px; }
 .price-result {
-    background: #E8F8F0; color: #087443; padding: 22px;
-    border-radius: 12px; font-size: 29px; font-weight: 800; text-align: center;
+    background: linear-gradient(135deg, #E4F8F3, #F0FAF8); color: #087C70; padding: 24px;
+    border: 1px solid #C5EBE2; border-radius: 15px; font-size: 29px; font-weight: 800; text-align: center;
 }
 div.stButton > button, div.stFormSubmitButton > button {
-    background: linear-gradient(90deg, #087EAB, #1265A0); color: white;
+    background: linear-gradient(90deg, #087F83, #116A83); color: white;
     border: none; border-radius: 10px; padding: 12px; font-weight: 700;
     min-height: 48px; width: 100%;
 }
 div.stButton > button:hover, div.stFormSubmitButton > button:hover {
-    background: #124B78; color: white; border: none;
+    background: #13536B; color: white; border: none;
 }
 div[data-testid="stForm"] {
-    background: white; border: 1px solid #E2EAF2; border-radius: 16px; padding: 22px;
+    background: #FFFFFF; border: 1px solid #DCE7EC; border-radius: 16px; padding: 22px;
+    box-shadow: 0 8px 24px rgba(24, 57, 78, .04);
 }
 div[data-testid="stMetric"] {
-    background: white; border: 1px solid #E2EAF2; border-radius: 12px; padding: 15px;
+    background: #FFFFFF; border: 1px solid #DCE7EC; border-radius: 14px; padding: 15px;
 }
-.footer { text-align: center; color: #718096; font-size: 12px; padding: 25px 0; }
+.stMarkdown h3, .stMarkdown h4 { color: #21465D; }
+.stCaption, [data-testid="stCaptionContainer"] { color: #61798A; }
+.footer { text-align: center; color: #718797; font-size: 12px; padding: 25px 0; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -130,6 +140,7 @@ with st.sidebar:
 # --------------------------------------------------
 st.markdown("""
 <div class="main-header">
+    <div class="header-kicker">HOMEVALUE &nbsp; / &nbsp; PROPERTY INSIGHTS</div>
     <h1>House Price Prediction Dashboard</h1>
     <p>Estimate a property's selling price using its features and location.</p>
 </div>
